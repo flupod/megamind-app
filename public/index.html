@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121722">
+  <title>MegaMind · Coding Workspace</title>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <a class="brand" href="./" aria-label="MegaMind workspace">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>MegaMind<small>CODING WORKSPACE</small></span>
+      </a>
+      <div class="side-section">
+        <div class="side-heading"><h2>Projects</h2><button type="button" class="icon-btn" id="new-project" aria-label="Add project" title="Add project">+</button></div>
+        <nav id="projects" aria-label="Projects"></nav>
+      </div>
+      <div class="side-section providers">
+        <div class="side-heading"><h2>Assistants</h2></div>
+        <div id="provider-cards"></div>
+      </div>
+      <footer class="side-footer"><i></i> Local session</footer>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="top-route"><span>Workspace</span><b aria-hidden="true">/</b><strong id="crumb-project">Overview</strong></div>
+        <span class="demo-flag" id="demo-flag" hidden>Offline demo</span>
+      </header>
+      <div id="notification" class="notice" role="status" hidden></div>
+      <div class="main-grid">
+        <section class="workspace" aria-label="Project workspace">
+          <div class="workspace-header">
+            <p class="section-label">Project workspace</p>
+            <h1 id="project-title">Your workspace</h1>
+            <p id="project-path" class="project-path">Add a local Git project to start.</p>
+          </div>
+          <form class="composer" id="composer">
+            <div class="panel-title">
+              <h2>New task</h2><span id="snapshot-badge" class="snapshot-badge">Work copy</span>
+            </div>
+            <label class="form-label" for="prompt">Request</label>
+            <textarea id="prompt" placeholder="Describe the change you want to make…" maxlength="8000" required></textarea>
+            <fieldset class="modes">
+              <legend class="form-label">Choose an assistant</legend>
+              <label class="mode"><input type="radio" name="mode" value="codex"><span><b>Codex</b><small>Solo edit</small></span></label>
+              <label class="mode"><input type="radio" name="mode" value="claude"><span><b>Claude Code</b><small>Solo edit</small></span></label>
+              <label class="mode"><input type="radio" name="mode" value="pair" checked><span><b>Codex + Claude</b><small>Edit and review</small></span></label>
+            </fieldset>
+            <div class="composer-footer">
+              <label class="approval" id="approval-label"><input type="checkbox" id="approval">Allow the selected assistant or assistants to process eligible project files.</label>
+              <p class="hint" id="demo-copy" hidden>Runs the sample task locally. Sends nothing to either provider.</p>
+              <button type="submit" class="primary" id="run">Queue task <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+          <section class="queue-section" aria-labelledby="queue-title">
+            <div class="panel-title"><h2 id="queue-title">Task queue</h2><span class="count" id="queue-count">0</span></div>
+            <ul id="tasks" class="tasks"></ul>
+          </section>
+        </section>
+        <section class="review" aria-labelledby="detail-title">
+          <div class="review-head">
+            <p class="section-label">Activity and review</p>
+            <h2 id="detail-title">Task details</h2>
+            <p id="detail-subtitle" class="hint">Select a task to see its activity and changes.</p>
+            <div class="review-actions" id="review-actions" hidden></div>
+          </div>
+          <div class="review-body" id="review-body" hidden>
+            <div class="tabs" role="tablist" aria-label="Task details">
+              <button class="tab" type="button" role="tab" id="changes-tab" aria-selected="true" aria-controls="detail-pane">Changes <span id="changes-count"></span></button>
+              <button class="tab" type="button" role="tab" id="activity-tab" aria-selected="false" aria-controls="detail-pane" tabindex="-1">Timeline</button>
+            </div>
+            <div id="detail-pane" role="tabpanel" aria-labelledby="changes-tab"></div>
+          </div>
+          <div class="review-empty" id="review-empty"><span aria-hidden="true">+</span><p>Your task activity will appear here.</p></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="project-dialog">
+    <form id="project-form">
+      <div class="panel-title"><h2>Add a project</h2><button type="button" class="icon-btn" aria-label="Close dialog" data-close="project-dialog">×</button></div>
+      <p class="hint">Enter the full path to a trusted local Git repository. MegaMind will copy eligible tracked source into a separate work folder for each task.</p>
+      <label class="form-label" for="project-input">Repository path</label>
+      <input id="project-input" type="text" required spellcheck="false" autocomplete="off" placeholder="Full path to the repository">
+      <p role="alert" id="project-error" class="error" hidden></p>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close="project-dialog">Cancel</button><button type="submit" class="primary" id="add-project">Add project</button></div>
+    </form>
+  </dialog>
+  <dialog id="apply-dialog">
+    <form id="apply-form">
+      <div class="panel-title"><h2>Apply reviewed changes?</h2><button type="button" class="icon-btn" aria-label="Close dialog" data-close="apply-dialog">×</button></div>
+      <p id="apply-copy" class="hint"></p>
+      <p class="hint">Files that changed since the task began are protected. Review the result in Git before committing.</p>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close="apply-dialog">Cancel</button><button type="submit" class="primary" id="confirm-apply">Apply to project</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

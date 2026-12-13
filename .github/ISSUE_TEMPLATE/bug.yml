@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a reproducible demo or CLI issue.
+title: "[Bug] "
+body:
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - Offline demo
+        - Codex
+        - Claude Code
+        - Codex + Claude
+        - Startup or setup
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and outcome
+      description: Include your OS, Node version and CLI version. Use synthetic data and remove credentials and private file paths.
+    validations:
+      required: true

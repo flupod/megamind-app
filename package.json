@@ -1,0 +1,16 @@
+{
+  "name": "megamind-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local coding workspace for Codex and Claude Code",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/launch.mjs",
+    "demo": "node src/launch.mjs --demo",
+    "doctor": "node src/launch.mjs --doctor",
+    "test": "node --test",
+    "check": "node --check public/app.js && node --test"
+  }
+}
